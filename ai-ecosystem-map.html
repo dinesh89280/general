@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Ecosystem — A Visual Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0d;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --gold: #c9a84c;
+    --rust: #b85c38;
+    --slate: #4a5568;
+    --mist: #e8e4dc;
+    --layer1: #1a1a2e;
+    --layer2: #2d4a6e;
+    --layer3: #3d7a8a;
+    --layer4: #5ba08a;
+    --layer5: #8abf9e;
+    --layer6: #c5ddb5;
+    --layer7: #eaf4e0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    position: relative;
+  }
+  header h1 span { color: var(--gold); }
+  header p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: rgba(245,240,232,0.65);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    position: relative;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+    justify-content: center;
+    padding: 1.6rem 2rem;
+    background: var(--mist);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN CANVAS ── */
+  main { padding: 2.5rem 1.5rem 4rem; max-width: 1100px; margin: 0 auto; }
+
+  /* ── SECTION HEADERS ── */
+  .layer-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+    padding-left: 0.2rem;
+  }
+
+  /* ── TIER BLOCKS ── */
+  .tier {
+    border-radius: 16px;
+    padding: 1.5rem 1.5rem 1.2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.07);
+    animation: fadeUp 0.5s ease both;
+  }
+  .tier:nth-child(1) { animation-delay: 0.05s; }
+  .tier:nth-child(2) { animation-delay: 0.1s; }
+  .tier:nth-child(3) { animation-delay: 0.15s; }
+  .tier:nth-child(4) { animation-delay: 0.2s; }
+  .tier:nth-child(5) { animation-delay: 0.25s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .tier-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .tier-subtitle {
+    font-size: 0.82rem;
+    font-weight: 300;
+    opacity: 0.75;
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+  }
+
+  /* Tier color themes */
+  .t-foundations { background: #eef2ff; border-color: #c7d2fe; }
+  .t-foundations .tier-title { color: #3730a3; }
+  .t-foundations .tier-subtitle { color: #4338ca; }
+
+  .t-techniques  { background: #f0fdf4; border-color: #bbf7d0; }
+  .t-techniques .tier-title  { color: #166534; }
+  .t-techniques .tier-subtitle { color: #15803d; }
+
+  .t-companies   { background: #fff7ed; border-color: #fed7aa; }
+  .t-companies .tier-title   { color: #9a3412; }
+  .t-companies .tier-subtitle { color: #c2410c; }
+
+  .t-models      { background: #fdf4ff; border-color: #e9d5ff; }
+  .t-models .tier-title      { color: #6b21a8; }
+  .t-models .tier-subtitle   { color: #7e22ce; }
+
+  .t-tools       { background: #fff1f2; border-color: #fecdd3; }
+  .t-tools .tier-title       { color: #9f1239; }
+  .t-tools .tier-subtitle    { color: #be123c; }
+
+  .t-infra       { background: #f0f9ff; border-color: #bae6fd; }
+  .t-infra .tier-title       { color: #0c4a6e; }
+  .t-infra .tier-subtitle    { color: #0369a1; }
+
+  /* ── CARDS GRID ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.8);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+  }
+
+  .card-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .card-icon { font-size: 1rem; }
+  .card-desc {
+    font-size: 0.79rem;
+    line-height: 1.55;
+    color: #555;
+    font-weight: 300;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    margin-bottom: 0.4rem;
+  }
+
+  .tag-concept { background: #dbeafe; color: #1d4ed8; }
+  .tag-company { background: #fef3c7; color: #92400e; }
+  .tag-model   { background: #f3e8ff; color: #7c3aed; }
+  .tag-tool    { background: #ffe4e6; color: #be123c; }
+  .tag-infra   { background: #e0f2fe; color: #0369a1; }
+
+  /* ── CONNECTOR SECTION ── */
+  .connector-section {
+    margin: 2.5rem 0 1rem;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .connector-section::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .connector-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .connector-section h2 span { color: var(--gold); }
+
+  .flow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .flow-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.45);
+    margin-bottom: 0.3rem;
+    display: block;
+    width: 100%;
+  }
+  .flow-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 0.35rem 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  .flow-pill.highlight {
+    background: rgba(201,168,76,0.25);
+    border-color: rgba(201,168,76,0.5);
+    color: var(--gold);
+  }
+  .arrow {
+    color: rgba(245,240,232,0.3);
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  /* ── ANALOGY BOX ── */
+  .analogy {
+    background: #fffbeb;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 1.2rem 1.4rem;
+    margin: 1.5rem 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #555;
+  }
+  .analogy strong { color: var(--ink); }
+
+  /* ── BIG PICTURE PYRAMID ── */
+  .pyramid-wrap {
+    margin: 2rem 0 1rem;
+  }
+  .pyramid-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    text-align: center;
+  }
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .pyr-row {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .pyr-row:hover { filter: brightness(1.04); transform: scaleX(1.01); }
+  .pyr-row-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.2rem;
+  }
+  .pyr-row-content {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    color: #aaa;
+    border-top: 1px solid var(--mist);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 600px) {
+    .cards { grid-template-columns: 1fr; }
+    .flow-row { gap: 0.3rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The <span>AI Ecosystem</span> — A Visual Map</h1>
+  <p>From abstract concepts to real products &nbsp;·&nbsp; Explained simply &amp; connected clearly</p>
+</header>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#818cf8"></div> Concepts &amp; Science</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div> Techniques</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fb923c"></div> Companies</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#c084fc"></div> AI Models</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div> Products &amp; Tools</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div> Infrastructure</div>
+</div>
+
+<main>
+
+  <!-- ANALOGY -->
+  <div class="analogy">
+    💡 <strong>Think of it like the automobile industry:</strong> 
+    <em>Physics &amp; Engineering</em> = AI &amp; ML concepts &nbsp;|&nbsp; 
+    <em>Car manufacturers</em> = OpenAI, Anthropic, Google, Meta &nbsp;|&nbsp; 
+    <em>Car models</em> = GPT, Claude, Gemini, Llama &nbsp;|&nbsp; 
+    <em>Apps you use</em> = ChatGPT, Claude.ai, Copilot &nbsp;|&nbsp; 
+    <em>Roads &amp; highways</em> = GitHub, infrastructure
+  </div>
+
+  <!-- ═══ TIER 1: FOUNDATIONAL CONCEPTS ═══ -->
+  <div class="layer-label">Layer 1 — The Science &amp; Concepts (The "Why &amp; What")</div>
+  <div class="tier t-foundations">
+    <div class="tier-title">🔬 Foundational Concepts</div>
+    <div class="tier-subtitle">These are the <em>fields of study</em> and <em>ideas</em> — not products you can download or buy. Think of them as the rules of physics that make everything else possible.</div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag tag-concept">Core Field</span>
+        <div class="card-name"><span class="card-icon">🧠</span> AI — Artificial Intelligence</div>
+        <div class="card-desc">The broadest umbrella. The idea of making machines do things that normally require human intelligence — like recognising faces, understanding speech, or playing chess. Everything else in this map lives inside AI.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-concept">Sub-field of AI</span>
+        <div class="card-name"><span class="card-icon">📊</span> ML — Machine Learning</div>
+        <div class="card-desc">Instead of writing every rule by hand, you feed the machine millions of examples and let it <em>learn patterns on its own</em>. Netflix recommendations and spam filters are classic ML.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-concept">Sub-field of ML</span>
+        <div class="card-name"><span class="card-icon">💬</span> NLP — Natural Language Processing</div>
+        <div class="card-desc">The branch of ML that deals specifically with <em>human language</em> — reading, understanding, translating, and generating text or speech. Every chatbot runs on NLP.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-concept">Sub-field of ML + NLP</span>
+        <div class="card-name"><span class="card-icon">🏗️</span> LLM — Large Language Model</div>
+        <div class="card-desc">A specific type of NLP system trained on <em>enormous amounts of text</em> (think: much of the internet). It learns to predict and generate human-like language. GPT, Claude, and Gemini are all LLMs.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-concept">Era / Type</span>
+        <div class="card-name"><span class="card-icon">✨</span> GenAI — Generative AI</div>
+        <div class="card-desc">AI that doesn't just classify or predict — it <em>creates new content</em>: text, images, code, audio, video. LLMs are the text-focused version of GenAI. This is the current wave everyone is talking about.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ TIER 2: COMPANIES ═══ -->
+  <div class="layer-label">Layer 2 — The Companies (The "Who Builds It")</div>
+  <div class="tier t-companies">
+    <div class="tier-title">🏢 AI Companies &amp; Labs</div>
+    <div class="tier-subtitle">These are the organisations that research, build, and deploy AI models. Think of them as the car manufacturers — each has their own philosophy, safety standards, and flagship vehicles.</div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag tag-company">Company</span>
+        <div class="card-name"><span class="card-icon">🔵</span> OpenAI</div>
+        <div class="card-desc">Founded 2015. The company that popularised modern AI with GPT models. Originally non-profit, now a capped-profit company. Makes GPT-4, GPT-4o, and operates ChatGPT. Backed heavily by Microsoft.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company</span>
+        <div class="card-name"><span class="card-icon">🔶</span> Anthropic</div>
+        <div class="card-desc">Founded 2021 by ex-OpenAI researchers. Focused heavily on AI safety research. Makes the Claude family of models. Known for a principled, safety-first approach.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company</span>
+        <div class="card-name"><span class="card-icon">🔷</span> Microsoft</div>
+        <div class="card-desc">Major investor in OpenAI (~$13B+). Integrated GPT technology across its entire product suite — Office 365, Bing, GitHub, Azure cloud. Sells AI capability through "Copilot" branding.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company</span>
+        <div class="card-name"><span class="card-icon">⚡</span> xAI</div>
+        <div class="card-desc">Founded 2023 by Elon Musk after he left OpenAI's board. Makes the Grok family of models. Tightly integrated with X (formerly Twitter) for real-time data access.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company</span>
+        <div class="card-name"><span class="card-icon">🔮</span> Meta</div>
+        <div class="card-desc">Facebook's parent company. Took an open-source approach — releasing the Llama model family freely for anyone to use, modify, and build on. A major divergence from OpenAI's closed model.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company</span>
+        <div class="card-name"><span class="card-icon">🔍</span> Google / DeepMind</div>
+        <div class="card-desc">Google invented many foundational AI techniques (including the Transformer architecture that all LLMs use). Makes Gemini models across its products — Search, Docs, Android, and more.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company</span>
+        <div class="card-name"><span class="card-icon">🟠</span> Alibaba / Tongyi</div>
+        <div class="card-desc">Chinese tech giant Alibaba's AI lab. Makes Qwen — a family of open-source multilingual models with strong performance, especially in Chinese-language tasks. Widely used in Asia.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company</span>
+        <div class="card-name"><span class="card-icon">🌀</span> Perplexity AI</div>
+        <div class="card-desc">A startup building an AI-native search engine. Uses multiple LLMs under the hood to answer questions with cited sources in real time — positioned as a Google Search challenger.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company · Enterprise Software</span>
+        <div class="card-name"><span class="card-icon">🔴</span> Adobe</div>
+        <div class="card-desc">Creative software giant (Photoshop, Illustrator, Premiere). Has built AI deeply into its creative tools under the "Firefly" brand — focused on image, video, and design generation for professional creatives.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company · Enterprise Software</span>
+        <div class="card-name"><span class="card-icon">☁️</span> Salesforce</div>
+        <div class="card-desc">The world's leading CRM (Customer Relationship Management) platform. Has embedded AI across its product suite under "Einstein" and recently launched "Agentforce" — autonomous AI agents for sales, service, and marketing teams.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company · Enterprise Software</span>
+        <div class="card-name"><span class="card-icon">🔧</span> ServiceNow</div>
+        <div class="card-desc">A platform used by large enterprises to manage IT, HR, and operations workflows. Has integrated GenAI under the "Now Assist" brand — automating tasks like IT ticket resolution and employee self-service.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-company">Company · Data Platform</span>
+        <div class="card-name"><span class="card-icon">❄️</span> Snowflake</div>
+        <div class="card-desc">A cloud data warehousing platform where companies store and query massive datasets. Has added AI capabilities under "Cortex AI" — letting businesses run LLMs directly on their own data without moving it elsewhere.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ TIER 3: MODELS ═══ -->
+  <div class="layer-label">Layer 3 — The Models (The "Engines")</div>
+  <div class="tier t-models">
+    <div class="tier-title">🤖 AI Models</div>
+    <div class="tier-subtitle">Models are the actual trained neural networks — the "engines" inside the car. They are not apps you open; they are the intelligence that powers the apps. The same model can power many different products.</div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag tag-model">Model Family · OpenAI</span>
+        <div class="card-name"><span class="card-icon">🟢</span> GPT (Generative Pre-trained Transformer)</div>
+        <div class="card-desc">OpenAI's flagship model series. GPT-3 (2020) changed the world. GPT-4 (2023) set the quality bar. "Generative" = creates text. "Pre-trained" = learned from massive data before your use. "Transformer" = the architecture it runs on.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-model">Model Family · Anthropic</span>
+        <div class="card-name"><span class="card-icon">🟣</span> Claude (Haiku · Sonnet · Opus)</div>
+        <div class="card-desc">Anthropic's model family. Named after poets — reflecting the company's focus on language quality and nuanced reasoning. Comes in tiers: Haiku (fast/cheap), Sonnet (balanced), Opus (most capable).</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-model">Model Family · Google</span>
+        <div class="card-name"><span class="card-icon">💎</span> Gemini (Flash · Pro · Ultra)</div>
+        <div class="card-desc">Google's latest model family, replacing PaLM and Bard. Designed natively multimodal — it processes text, images, audio, and video together. Powers Google Search's AI Overviews.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-model">Model Family · Meta (Open Source)</span>
+        <div class="card-name"><span class="card-icon">🦙</span> Llama (1, 2, 3, 3.1…)</div>
+        <div class="card-desc">Meta's open-source model. Anyone can download the weights, run it on their own hardware, and customise it — unlike GPT or Claude which are closed APIs. Llama powers many third-party apps and startups.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-model">Model Family · xAI</span>
+        <div class="card-name"><span class="card-icon">🌩️</span> Grok</div>
+        <div class="card-desc">xAI's model, integrated into X (Twitter). Has access to real-time posts and news. Known for fewer content restrictions and a more edgy, irreverent personality compared to Claude or ChatGPT.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-model">Model Family · Alibaba (Open Source)</span>
+        <div class="card-name"><span class="card-icon">🌸</span> Qwen</div>
+        <div class="card-desc">Alibaba's open-source model series. Covers text, code, vision, and audio. Strong multilingual capability. Widely adopted across Asian markets and open-source developer communities.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ TIER 4: PRODUCTS / INTERFACES ═══ -->
+  <div class="layer-label">Layer 4 — Products &amp; Interfaces (The "Car You Actually Drive")</div>
+  <div class="tier t-tools">
+    <div class="tier-title">📱 Consumer Products &amp; Tools</div>
+    <div class="tier-subtitle">These are the actual apps, websites, and interfaces that everyday people and developers use. They are <em>powered by</em> the models above — like a car dashboard powered by the engine underneath.</div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag tag-tool">App · OpenAI</span>
+        <div class="card-name"><span class="card-icon">💚</span> ChatGPT</div>
+        <div class="card-desc">OpenAI's consumer chat product. The interface most people mean when they say "I used AI." Free tier uses GPT-3.5; paid tier uses GPT-4o. Launched Nov 2022, reached 100M users in 2 months.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-tool">App · Anthropic</span>
+        <div class="card-name"><span class="card-icon">🟤</span> Claude (claude.ai)</div>
+        <div class="card-desc">Anthropic's consumer interface — the app or website you talk to. Underneath is the Claude model. Claude.ai is the product; Claude Sonnet/Opus is the engine. You're using Claude right now.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-tool">App / Design System · Anthropic</span>
+        <div class="card-name"><span class="card-icon">🎨</span> Claude Design</div>
+        <div class="card-desc">Anthropic's design language and visual identity system for Claude-branded products — covering UI patterns, color palettes, and interaction principles used across claude.ai and related interfaces.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-tool">Developer Tool · Anthropic</span>
+        <div class="card-name"><span class="card-icon">💻</span> Claude Code</div>
+        <div class="card-desc">A command-line AI coding agent by Anthropic. Developers run it in a terminal and it can autonomously read, write, debug, and refactor entire codebases — not just complete snippets.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-tool">Product · Microsoft</span>
+        <div class="card-name"><span class="card-icon">🪟</span> Copilot</div>
+        <div class="card-desc">Microsoft's AI assistant brand, powered by OpenAI's GPT. Lives inside Windows, Office 365 (Word, Excel, Outlook), Bing, and GitHub. One brand name, many applications.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-tool">App · xAI / X</span>
+        <div class="card-name"><span class="card-icon">✖️</span> Grok (on X)</div>
+        <div class="card-desc">The Grok model deployed as a chatbot inside X (formerly Twitter). Premium X subscribers can talk to it. It has live access to tweets and trending topics — a unique advantage over other chatbots.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-tool">Search Product · Perplexity AI</span>
+        <div class="card-name"><span class="card-icon">🌊</span> Perplexity</div>
+        <div class="card-desc">An AI-powered search engine that answers questions conversationally and cites its sources in real time. Uses multiple LLMs under the hood. Popular for research tasks where you need sourced answers.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ TIER 4b: ENTERPRISE AI PRODUCTS ═══ -->
+  <div class="layer-label">Layer 4b — Enterprise AI Products (AI Built Into Business Software)</div>
+  <div class="tier" style="background:#f0fffe; border-color:#99f6e4;">
+    <div class="tier-title" style="color:#0f766e;">🏛️ Enterprise AI — AI Embedded in Business Platforms</div>
+    <div class="tier-subtitle" style="color:#0d9488;">A distinct and important category: these are <em>not standalone AI apps</em>. They are AI capabilities woven into software that large companies already use daily — for creative work, CRM, IT operations, and data analytics. They typically use third-party LLMs (like GPT or Claude) as the engine, but surface them inside familiar enterprise tools.</div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag" style="background:#fff0f0;color:#be123c;">Enterprise AI · Adobe</span>
+        <div class="card-name"><span class="card-icon">🔥</span> Firefly — Adobe</div>
+        <div class="card-desc">Adobe's family of generative AI models, built specifically for creative professionals. Trained on licensed images (not scraped from the web), making it safe for commercial use. Lives inside Photoshop, Illustrator, Adobe Express, and Premiere Pro. Generates images, vectors, video effects, and text styles from natural language prompts.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag" style="background:#fffbeb;color:#92400e;">Enterprise AI · Salesforce</span>
+        <div class="card-name"><span class="card-icon">🤝</span> Einstein &amp; Agentforce — Salesforce</div>
+        <div class="card-desc"><strong>Einstein</strong> is Salesforce's long-running AI layer — predicting sales outcomes, scoring leads, and summarising customer interactions. <strong>Agentforce</strong> (launched 2024) is the next step: autonomous AI agents that take actions in Salesforce on behalf of users — handling customer service queries, updating CRM records, and running workflows without a human clicking through each step.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag" style="background:#f0f9ff;color:#0369a1;">Enterprise AI · ServiceNow</span>
+        <div class="card-name"><span class="card-icon">⚡</span> Now Assist — ServiceNow</div>
+        <div class="card-desc">ServiceNow's GenAI layer, embedded directly into its IT Service Management (ITSM) and HR platforms. Now Assist can automatically summarise IT incidents, suggest resolutions, draft responses to employee requests, and help agents resolve tickets faster. Powered by a combination of proprietary models and third-party LLMs (including models from OpenAI and Anthropic).</div>
+      </div>
+
+      <div class="card">
+        <span class="tag" style="background:#f0fffe;color:#0f766e;">Enterprise AI · Snowflake</span>
+        <div class="card-name"><span class="card-icon">❄️</span> Cortex AI — Snowflake</div>
+        <div class="card-desc">Snowflake's AI layer that lets companies run LLMs <em>directly on their own data</em> inside the Snowflake platform — without exporting it to another service. Cortex AI includes functions for text summarisation, translation, sentiment analysis, and full document search — all running where the data already lives. Critical for enterprises with strict data governance requirements.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ TIER 5: WORKFLOWS / TECHNIQUES ═══ -->
+  <div class="layer-label">Layer 5 — Developer Workflows &amp; Techniques</div>
+  <div class="tier t-techniques">
+    <div class="tier-title">⚙️ Workflows &amp; Coding Practices</div>
+    <div class="tier-subtitle">These are <em>ways of working</em> with AI — practices, techniques, and platforms used by developers and technical teams to build software faster.</div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag tag-concept">Practice</span>
+        <div class="card-name"><span class="card-icon">🎸</span> Vibe Coding</div>
+        <div class="card-desc">A slang term for a new coding style: describe what you want in plain English to an AI, and let it write the code for you — iterating in conversation. Low barrier to entry; fast prototyping. Named for the casual, intuitive "vibe" of the process.</div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-infra">Platform</span>
+        <div class="card-name"><span class="card-icon">🐙</span> GitHub</div>
+        <div class="card-desc">The world's largest platform for storing, sharing, and collaborating on code. Now owned by Microsoft and deeply integrated with AI through GitHub Copilot. Almost every AI project's code lives on GitHub.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ HOW THEY CONNECT ═══ -->
+  <div class="connector-section">
+    <h2>How They All <span>Connect</span></h2>
+
+    <div class="flow-row">
+      <span class="flow-label">The Knowledge Stack (bottom → top, most abstract to most concrete)</span>
+      <span class="flow-pill">AI (broadest concept)</span>
+      <span class="arrow">→</span>
+      <span class="flow-pill">ML (a method within AI)</span>
+      <span class="arrow">→</span>
+      <span class="flow-pill">NLP (ML applied to language)</span>
+      <span class="arrow">→</span>
+      <span class="flow-pill">LLM (a powerful NLP system)</span>
+      <span class="arrow">→</span>
+      <span class="flow-pill highlight">GenAI (LLMs that create content)</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-label">The Production Stack (company → model → product you use)</span>
+      <span class="flow-pill">OpenAI</span><span class="arrow">builds</span>
+      <span class="flow-pill">GPT model</span><span class="arrow">powers</span>
+      <span class="flow-pill highlight">ChatGPT &amp; Copilot</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-pill">Anthropic</span><span class="arrow">builds</span>
+      <span class="flow-pill">Claude model</span><span class="arrow">powers</span>
+      <span class="flow-pill highlight">claude.ai, Claude Code</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-pill">Google / DeepMind</span><span class="arrow">builds</span>
+      <span class="flow-pill">Gemini model</span><span class="arrow">powers</span>
+      <span class="flow-pill highlight">Search AI, Docs, Android</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-pill">xAI (Elon Musk)</span><span class="arrow">builds</span>
+      <span class="flow-pill">Grok model</span><span class="arrow">powers</span>
+      <span class="flow-pill highlight">Grok on X (Twitter)</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-pill">Meta (open source)</span><span class="arrow">releases</span>
+      <span class="flow-pill">Llama model</span><span class="arrow">used by</span>
+      <span class="flow-pill highlight">1000s of startups &amp; devs</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-pill">Alibaba (open source)</span><span class="arrow">releases</span>
+      <span class="flow-pill">Qwen model</span><span class="arrow">used by</span>
+      <span class="flow-pill highlight">Asian markets &amp; dev community</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-label">The Developer Workflow</span>
+      <span class="flow-pill">Vibe coding</span><span class="arrow">+</span>
+      <span class="flow-pill">Claude Code / Copilot</span><span class="arrow">→</span>
+      <span class="flow-pill">Code stored on</span>
+      <span class="flow-pill highlight">GitHub</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-label">Perplexity's special position</span>
+      <span class="flow-pill">Perplexity</span><span class="arrow">uses</span>
+      <span class="flow-pill">multiple LLMs (Claude, GPT, etc.)</span><span class="arrow">to power</span>
+      <span class="flow-pill highlight">AI Search with live citations</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-label">Enterprise AI — AI embedded into existing business platforms</span>
+      <span class="flow-pill">Adobe</span><span class="arrow">built</span>
+      <span class="flow-pill">Firefly (own creative models)</span><span class="arrow">into</span>
+      <span class="flow-pill highlight">Photoshop, Illustrator, Premiere</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-pill">Salesforce</span><span class="arrow">built</span>
+      <span class="flow-pill">Einstein + Agentforce (uses GPT/Claude)</span><span class="arrow">into</span>
+      <span class="flow-pill highlight">CRM, Sales Cloud, Service Cloud</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-pill">ServiceNow</span><span class="arrow">built</span>
+      <span class="flow-pill">Now Assist (uses GPT/Claude)</span><span class="arrow">into</span>
+      <span class="flow-pill highlight">IT Service Mgmt, HR workflows</span>
+    </div>
+
+    <div class="flow-row">
+      <span class="flow-pill">Snowflake</span><span class="arrow">built</span>
+      <span class="flow-pill">Cortex AI (runs LLMs on your data)</span><span class="arrow">into</span>
+      <span class="flow-pill highlight">Cloud data warehouse platform</span>
+    </div>
+  </div>
+
+  <!-- ═══ PYRAMID VIEW ═══ -->
+  <div class="pyramid-wrap">
+    <h2>The Big Picture — Hierarchy at a Glance</h2>
+    <div class="pyramid">
+
+      <div class="pyr-row" style="width:100%; background:#1e1b4b; color:#c7d2fe;">
+        <div class="pyr-row-label">Broadest Concept</div>
+        <div class="pyr-row-content">🧠 AI &nbsp;(Artificial Intelligence) — the entire field</div>
+      </div>
+
+      <div class="pyr-row" style="width:92%; background:#312e81; color:#a5b4fc;">
+        <div class="pyr-row-label">A method within AI</div>
+        <div class="pyr-row-content">📊 ML &nbsp;(Machine Learning) — learning from data</div>
+      </div>
+
+      <div class="pyr-row" style="width:84%; background:#4338ca; color:#e0e7ff;">
+        <div class="pyr-row-label">ML applied to language</div>
+        <div class="pyr-row-content">💬 NLP &nbsp;(Natural Language Processing)</div>
+      </div>
+
+      <div class="pyr-row" style="width:76%; background:#4f46e5; color:#ede9fe;">
+        <div class="pyr-row-label">Powerful NLP systems</div>
+        <div class="pyr-row-content">🏗️ LLM &nbsp;(Large Language Models)</div>
+      </div>
+
+      <div class="pyr-row" style="width:68%; background:#7c3aed; color:#f3e8ff;">
+        <div class="pyr-row-label">LLMs that create content</div>
+        <div class="pyr-row-content">✨ GenAI &nbsp;(Generative AI)</div>
+      </div>
+
+      <div class="pyr-row" style="width:60%; background:#9a3412; color:#ffedd5;">
+        <div class="pyr-row-label">Companies building LLMs</div>
+        <div class="pyr-row-content">🏢 OpenAI · Anthropic · Google · Meta · xAI · Alibaba</div>
+      </div>
+
+      <div class="pyr-row" style="width:52%; background:#b45309; color:#fef3c7;">
+        <div class="pyr-row-label">The model engines they build</div>
+        <div class="pyr-row-content">🤖 GPT · Claude · Gemini · Llama · Grok · Qwen</div>
+      </div>
+
+      <div class="pyr-row" style="width:44%; background:#b91c1c; color:#fee2e2;">
+        <div class="pyr-row-label">Consumer apps powered by those models</div>
+        <div class="pyr-row-content">📱 ChatGPT · Claude.ai · Copilot · Perplexity · Grok on X</div>
+      </div>
+
+      <div class="pyr-row" style="width:38%; background:#0f766e; color:#ccfbf1;">
+        <div class="pyr-row-label">Enterprise AI — AI inside business software</div>
+        <div class="pyr-row-content">🏛️ Firefly · Einstein/Agentforce · Now Assist · Cortex AI</div>
+      </div>
+
+      <div class="pyr-row" style="width:30%; background:#0369a1; color:#e0f2fe;">
+        <div class="pyr-row-label">Developer tools &amp; workflows</div>
+        <div class="pyr-row-content">⚙️ Claude Code · GitHub · Vibe Coding</div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  A visual explainer of the AI ecosystem &nbsp;·&nbsp; All terms current as of 2025–2026
+</footer>
+
+</body>
+</html>
